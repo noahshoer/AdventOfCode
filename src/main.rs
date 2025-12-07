@@ -1,10 +1,11 @@
 use std::path::PathBuf;
+use advent_of_code_2025::Res;
 
 #[allow(unused_imports)]
-use advent_of_code_2025::day_one::{puzzle_one, puzzle_two};
+use advent_of_code_2025::day_two::{puzzle_one, puzzle_two};
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let day = "Dec1";
+fn main() -> Res<()> {
+    let day = "Dec2";
     let mut inputs_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     inputs_root.push("src");
     inputs_root.push("inputs");
