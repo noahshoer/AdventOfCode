@@ -58,14 +58,12 @@ pub fn revs(d: char, pos: i32, times: i32) -> Result<i32, Box<dyn Error>> {
             } else {
                 let offset = match pos {
                     0 => 0,
-                    _ => 1
+                    _ => 1,
                 };
                 (times - pos) / 100 + offset
             }
         }
-        'R' => {
-            (pos + times) / 100
-        }
+        'R' => (pos + times) / 100,
         d => return Err(format!("Invalid direction: {d}").into()),
     };
 

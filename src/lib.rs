@@ -12,4 +12,5 @@ pub fn read_input(path: &PathBuf) -> io::Result<Vec<String>> {
 }
 
 pub mod day_one;
+pub mod day_three;
 pub mod day_two;

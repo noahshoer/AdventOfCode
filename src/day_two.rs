@@ -3,7 +3,6 @@ use std::error::Error;
 use crate::{Res, read_input};
 use std::path::PathBuf;
 
-
 pub fn extract_ids(path: &PathBuf) -> Res<Vec<String>> {
     let input: String = read_input(path)?.pop().expect("expected on element");
     let ranges = input.split(',').map(|s| s.to_string()).collect();
