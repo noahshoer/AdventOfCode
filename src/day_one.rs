@@ -4,7 +4,7 @@ use crate::read_input;
 use std::path::PathBuf;
 
 pub fn puzzle_one(path: &PathBuf) -> Result<i32, Box<dyn Error>> {
-    let turns = read_input(path)?;
+    let turns = read_input(path, |s| s)?;
     let mut count = 0;
     let mut pos = 50;
 
@@ -24,7 +24,7 @@ pub fn puzzle_one(path: &PathBuf) -> Result<i32, Box<dyn Error>> {
 }
 
 pub fn puzzle_two(path: &PathBuf) -> Result<i32, Box<dyn Error>> {
-    let turns = read_input(path)?;
+    let turns = read_input(path, |s| s)?;
     let mut count = 0;
     let mut pos = 50;
 

@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use crate::{Res, read_input};
 
 pub fn puzzle_one(path: &PathBuf) -> Res<usize> {
-    let values = read_input(path)?;
+    let values = read_input(path, |s| s)?;
     let mut count: usize = 0;
 
     for bank in values {
@@ -14,7 +14,7 @@ pub fn puzzle_one(path: &PathBuf) -> Res<usize> {
 }
 
 pub fn puzzle_two(path: &PathBuf) -> Res<usize> {
-    let values = read_input(path)?;
+    let values = read_input(path, |s| s)?;
     let mut count: usize = 0;
 
     for bank in values {
