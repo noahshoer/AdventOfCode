@@ -1,4 +1,4 @@
-use std::{path::PathBuf};
+use std::path::PathBuf;
 
 use crate::{Res, read_input};
 
@@ -12,7 +12,6 @@ pub fn get_fresh_ids(ranges: &[String]) -> Res<Vec<(i64, i64)>> {
         let end: i64 = end.parse()?;
 
         ids.push((start, end));
-
     }
 
     ids.sort_by_key(|i| i.0);
@@ -37,12 +36,12 @@ pub fn get_fresh_ids(ranges: &[String]) -> Res<Vec<(i64, i64)>> {
 
 pub fn puzzle_one(path: &PathBuf) -> Res<i64> {
     let values = read_input(path, |s| s)?;
-    
+
     let break_idx = values.iter().position(|s| s.is_empty()).unwrap();
     let fresh_ids = get_fresh_ids(&values[0..break_idx])?;
 
     let mut count = 0;
-    for value in &values[(break_idx+1)..] {
+    for value in &values[(break_idx + 1)..] {
         let id: i64 = value.parse()?;
 
         let mut low = 0;
