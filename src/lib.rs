@@ -5,19 +5,17 @@ use std::path::PathBuf;
 
 pub type Res<T> = Result<T, Box<dyn Error>>;
 
-pub fn read_input<T, F>(path: &PathBuf, mut parse: F) -> io::Result<Vec<T>> 
-where 
-    F: FnMut(String) -> T
+pub fn read_input<T, F>(path: &PathBuf, mut parse: F) -> io::Result<Vec<T>>
+where
+    F: FnMut(String) -> T,
 {
     let file = File::open(path)?;
     let reader = BufReader::new(file);
-    reader
-        .lines()
-        .map(|line| line.map(&mut parse))
-        .collect()
+    reader.lines().map(|line| line.map(&mut parse)).collect()
 }
 
+pub mod day_five;
+pub mod day_four;
 pub mod day_one;
 pub mod day_three;
 pub mod day_two;
-pub mod day_four;

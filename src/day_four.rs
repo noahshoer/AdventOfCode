@@ -1,12 +1,16 @@
-
 use std::path::PathBuf;
 
 use crate::{Res, read_input};
 
 const NEIGHBORS: [(isize, isize); 8] = [
-    (-1, -1), (-1, 0), (-1, 1),
-    ( 0, -1),          ( 0, 1),
-    ( 1, -1), ( 1, 0), ( 1, 1),
+    (-1, -1),
+    (-1, 0),
+    (-1, 1),
+    (0, -1),
+    (0, 1),
+    (1, -1),
+    (1, 0),
+    (1, 1),
 ];
 
 pub fn puzzle_one(path: &PathBuf) -> Res<i64> {
@@ -60,7 +64,9 @@ pub fn puzzle_two(path: &PathBuf) -> Res<i64> {
     let mut total = 0;
     loop {
         let count = process_rolls(&mut values);
-        if count == 0 { break; }
+        if count == 0 {
+            break;
+        }
 
         total += count;
     }
@@ -77,5 +83,4 @@ mod tests {
     fn failure() {
         assert_eq!(1, 1);
     }
-
 }
