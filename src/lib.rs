@@ -1,4 +1,3 @@
-
 use std::error::Error;
 use std::fs::File;
 use std::io::{self, BufRead, BufReader};
@@ -31,7 +30,7 @@ where
 struct DisjointSet {
     parent: Vec<usize>,
     size: Vec<i64>,
-    sets: usize
+    sets: usize,
 }
 
 impl DisjointSet {
@@ -39,7 +38,7 @@ impl DisjointSet {
         Self {
             parent: (0..num_elems).collect(),
             size: vec![1; num_elems],
-            sets: num_elems
+            sets: num_elems,
         }
     }
 
