@@ -2,10 +2,10 @@ use advent_of_code_2025::Res;
 use std::path::PathBuf;
 
 #[allow(unused_imports)]
-use advent_of_code_2025::day_ten::{puzzle_one, puzzle_two};
+use advent_of_code_2025::day_eleven::{puzzle_one, puzzle_two};
 
 fn main() -> Res<()> {
-    let day = "10";
+    let day = "11";
     let mut inputs_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     inputs_root.push("src");
     inputs_root.push("inputs");
@@ -15,6 +15,5 @@ fn main() -> Res<()> {
     println!("Puzzle 1 Solution is: {}", puzzle_one(&puzzle1_in)?);
 
     println!("Puzzle 2 Solution is: {}", puzzle_two(&puzzle1_in)?);
-    // 803905520 --> too low
     Ok(())
 }
