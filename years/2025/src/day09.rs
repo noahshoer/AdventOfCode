@@ -4,7 +4,7 @@ use std::{
     time::Instant,
 };
 
-use crate::{Res, read_input};
+use aoc::{Res, read_input};
 
 type Coord = i64;
 

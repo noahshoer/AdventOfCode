@@ -1,6 +1,6 @@
 use std::{collections::HashMap, fs, path::PathBuf, time::Instant};
 
-use crate::Res;
+use aoc::Res;
 
 struct Graph<'a> {
     adj: HashMap<&'a str, Vec<&'a str>>,

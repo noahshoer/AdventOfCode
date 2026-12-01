@@ -1,7 +1,11 @@
-[package]
-name = "advent_of_code_2025"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+resolver = "3"
+members = ["common", "years/*"]
 
-[dependencies]
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+
+[workspace.dependencies]
+aoc = { path = "common" }
 itertools = "0.14.0"

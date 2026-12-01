@@ -1,0 +1,8 @@
+[package]
+name = "aoc_2025"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aoc.workspace = true
+itertools.workspace = true

@@ -1,6 +1,6 @@
 use std::error::Error;
 
-use crate::read_input;
+use aoc::read_input;
 use std::path::PathBuf;
 
 pub fn puzzle_one(path: &PathBuf) -> Result<i32, Box<dyn Error>> {

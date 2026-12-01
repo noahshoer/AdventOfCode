@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crate::{Res, read_input};
+use aoc::{Res, read_input};
 
 struct Problem {
     op: String,

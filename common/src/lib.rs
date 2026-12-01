@@ -3,20 +3,30 @@ use std::fs::File;
 use std::io::{self, BufRead, BufReader};
 use std::path::PathBuf;
 
-pub mod day_eight;
-pub mod day_eleven;
-pub mod day_five;
-pub mod day_four;
-pub mod day_nine;
-pub mod day_one;
-pub mod day_seven;
-pub mod day_six;
-pub mod day_ten;
-pub mod day_three;
-pub mod day_twelve;
-pub mod day_two;
-
 pub type Res<T> = Result<T, Box<dyn Error>>;
+
+/// Declares the day modules for a year and generates `run_day`, which runs both
+/// puzzles for a day and returns their solutions as strings.
+///
+/// Usage: `aoc::days! { 1 => day01, 2 => day02, }` in a year's `lib.rs`.
+#[macro_export]
+macro_rules! days {
+    ($($num:literal => $module:ident),* $(,)?) => {
+        $(pub mod $module;)*
+
+        /// Runs both puzzles for `day` against `input`, returning (part one, part two).
+        pub fn run_day(day: u8, input: &::std::path::PathBuf) -> $crate::Res<(String, String)> {
+            let solutions = match day {
+                $($num => (
+                    $module::puzzle_one(input)?.to_string(),
+                    $module::puzzle_two(input)?.to_string(),
+                ),)*
+                _ => return Err(format!("No solution for day {day}").into()),
+            };
+            Ok(solutions)
+        }
+    };
+}
 
 pub fn read_input<T, F>(path: &PathBuf, mut parse: F) -> io::Result<Vec<T>>
 where
@@ -27,10 +37,10 @@ where
     reader.lines().map(|line| line.map(&mut parse)).collect()
 }
 
-struct DisjointSet {
+pub struct DisjointSet {
     parent: Vec<usize>,
     size: Vec<i64>,
-    sets: usize,
+    pub sets: usize,
 }
 
 impl DisjointSet {

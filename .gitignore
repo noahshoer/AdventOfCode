@@ -25,4 +25,4 @@ target
 
 /target
 
-src/inputs
+years/*/inputs
