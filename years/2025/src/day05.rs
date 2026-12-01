@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crate::{Res, read_input};
+use aoc::{Res, read_input};
 
 pub fn get_fresh_ids(ranges: &[String]) -> Res<Vec<(i64, i64)>> {
     let mut ids: Vec<(i64, i64)> = Vec::new();

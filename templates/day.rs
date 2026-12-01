@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crate::{Res, read_input};
+use aoc::{Res, read_input};
 
 pub fn puzzle_one(path: &PathBuf) -> Res<i64> {
     let values = read_input(path, |s| s)?;

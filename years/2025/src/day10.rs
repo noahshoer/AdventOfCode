@@ -1,6 +1,6 @@
 use std::{collections::HashMap, path::PathBuf, str::FromStr, time::Instant};
 
-use crate::{Res, read_input};
+use aoc::{Res, read_input};
 
 type State = Vec<u64>;
 

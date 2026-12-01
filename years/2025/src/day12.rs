@@ -1,6 +1,6 @@
 use std::{collections::HashSet, fs, path::PathBuf, str::Lines, time::Instant};
 
-use crate::{Res, read_input};
+use aoc::{Res, read_input};
 
 type Cell = (i32, i32);
 type Shape = Vec<Cell>;

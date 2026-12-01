@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crate::{DisjointSet, Res, read_input};
+use aoc::{DisjointSet, Res, read_input};
 
 type Coord = i128;
 type Point = (Coord, Coord, Coord);

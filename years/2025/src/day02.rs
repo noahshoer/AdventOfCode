@@ -1,6 +1,6 @@
 use std::error::Error;
 
-use crate::{Res, read_input};
+use aoc::{Res, read_input};
 use std::path::PathBuf;
 
 pub fn extract_ids(path: &PathBuf) -> Res<Vec<String>> {
