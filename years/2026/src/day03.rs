@@ -9,8 +9,8 @@ pub fn puzzle_one(path: &PathBuf) -> Res<i64> {
     let num_rows = tree_grid.len();
     let num_cols = tree_grid[0].len();
 
-    for (i, row) in tree_grid.iter().enumerate() {
-        for (j, _) in row.iter().enumerate() {
+    for i in 0..num_cols {
+        for j in 0..num_rows {
             if tree_grid[i][j] != b'#' {
                 continue;
             }
@@ -19,9 +19,6 @@ pub fn puzzle_one(path: &PathBuf) -> Res<i64> {
                     continue;
                 }
                 let right = j + loc_i - i;
-                if right > num_cols {
-                    break;
-                }
                 if right < num_cols
                     && tree_grid[i][right] == b'#'
                     && tree_grid[loc_i][right] == b'#'
@@ -35,45 +32,45 @@ pub fn puzzle_one(path: &PathBuf) -> Res<i64> {
     Ok(count)
 }
 
+fn is_corner(x: i32, y: i32, max: i32, grid: &[Vec<u8>]) -> bool {
+    if x < 0 || x >= max || y < 0 || y >= max {
+        return false;
+    }
+    return grid[x as usize][y as usize] == b'#';
+}
 pub fn puzzle_two(path: &PathBuf) -> Res<i64> {
     let tree_grid: Vec<Vec<u8>> = read_input(path, |s| s.into_bytes())?;
     let mut count: i64 = 0;
 
     let n = tree_grid.len() as i32;
-    let num_points = n * n as i32;
+    let corners: Vec<(i32, i32)> = tree_grid
+        .concat()
+        .iter()
+        .enumerate()
+        .filter_map(|(i, x)| {
+            if *x == b'#' {
+                Some((i as i32 / n, i as i32 % n))
+            } else {
+                None
+            }
+        })
+        .collect();
 
-    for p in 0..num_points {
-        let (px, py) = (p / n, p % n);
-        if tree_grid[px as usize][py as usize] == b'.' {
-            continue;
-        }
-        for q in 0..num_points {
+    for &p in &corners {
+        for &q in &corners {
             if p == q {
                 continue;
             }
-            let (qx, qy) = (q / n, q % n);
-            if tree_grid[qx as usize][qy as usize] == b'.' {
-                continue;
-            }
-            let (dx, dy) = (qx - px, qy - py);
+            let (dx, dy) = (q.0 - p.0, q.1 - p.1);
 
-            let (rx, ry) = (px - dy, py + dx);
-            if rx < 0 || rx > (n - 1) || ry < 0 || ry > (n - 1) {
-                continue;
-            }
-            if tree_grid[rx as usize][ry as usize] == b'.' {
+            let (rx, ry) = (p.0 - dy, p.1 + dx);
+            if !is_corner(rx, ry, n, &tree_grid) {
                 continue;
             }
 
-            let (sx, sy) = (qx - dy, qy + dx);
-            if sx < 0 || sx > (n - 1) || sy < 0 || sy > (n - 1) {
-                continue;
-            }
-
-            count += if tree_grid[sx as usize][sy as usize] == b'#' {
-                1
-            } else {
-                0
+            let (sx, sy) = (q.0 - dy, q.1 + dx);
+            if is_corner(sx, sy, n, &tree_grid) {
+                count += 1;
             }
         }
     }
